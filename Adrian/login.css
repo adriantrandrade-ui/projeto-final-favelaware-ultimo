@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f5f0e8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .login-card {
+      background: #fffdf7;
+      border: 1px solid #d4b87a;
+      border-radius: 20px;
+      padding: 44px 40px 36px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: #2d6a4f;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon svg { width: 22px; height: 22px; }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1a3d2b;
+      letter-spacing: -0.3px;
+    }
+
+    .login-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1a3d2b;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .login-sub {
+      font-size: 14px;
+      color: #f5ead4;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .field-group { margin-bottom: 18px; }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #4a3f2a;
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #d4c9a8;
+      border-radius: 10px;
+      background: #ddc57c;
+      font-size: 14px;
+      color: #1a3d2b;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .field-input::placeholder { color: #b5a882; }
+
+    .field-input:focus {
+      border-color: #2d6a4f;
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.12);
+      background: #fff;
+    }
+
+    .pw-wrap { position: relative; }
+
+    .pw-wrap .field-input { padding-right: 44px; }
+
+    .pw-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #a89870;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      transition: color 0.2s;
+    }
+
+    .pw-toggle:hover { color: #2d6a4f; }
+    .pw-toggle svg { width: 18px; height: 18px; }
+
+    .forgot-row {
+      display: flex;
+      justify-content: flex-end;
+      margin: -10px 0 20px;
+    }
+
+    .forgot-link {
+      font-size: 12px;
+      color: #8a7040;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover { color: #2d6a4f; text-decoration: underline; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      background: #2d6a4f;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: background 0.2s, transform 0.1s;
+      font-family: inherit;
+    }
+
+    .btn-submit:hover { background: #1f4d38; }
+    .btn-submit:active { transform: scale(0.98); }
+
+    .signup-row {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13px;
+      color: #7a6a4a;
+    }
+
+    .signup-link {
+      color: #2d6a4f;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .signup-link:hover { text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      background: #1a3d2b;
+      color: #d4e8d4;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error {
+      background: #5c2b14;
+      color: #f5c4b3;
+    }

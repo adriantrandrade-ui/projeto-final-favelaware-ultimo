@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equidade no Cotidiano</title>
+    <style>
+        /* Definição da Paleta de Cores */
+        :root {
+            --verde-escuro: #34523c;
+            --bege-claro: #f4f1ea;
+            --bege-medio: #e6dfd1;
+            --dourado: #b39154;
+            --texto-escuro: #070303;
+        }
+
+        /* Configurações Gerais */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bege-claro);
+            color: var(--texto-escuro);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: var(--verde-escuro);
+            color: var(--bege-claro);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--dourado);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: var(--dourado);
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Seção de Introdução */
+        .intro {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--verde-escuro);
+        }
+
+        .intro h2 {
+            color: var(--verde-escuro);
+            margin-top: 0;
+        }
+
+        /* Grade de Práticas (Cards) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: var(--bege-medio);
+            padding: 25px;
+            border-radius: 8px;
+            border-top: 4px solid var(--dourado);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--verde-escuro);
+            margin-top: 0;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--verde-escuro);
+            color: var(--bege-claro);
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            box-sizing: border-box;
+            border-top: 3px solid var(--dourado);
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        .Destaque-Dourado {
+            color: var(--dourado);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Praticando a Equidade Todos os Dias</h1>
+        <p>Por um mundo onde as pessoas recebam o suporte que precisam para prosperar</p>
+    </header>
+
+    <div class="container">
+        
+        <section class="intro">
+            <h2>O que é Equidade na Prática?</h2>
+            <p>Diferente da igualdade (que dá a todos exatamente a mesma coisa), a <strong>equidade</strong> reconhece que cada pessoa parte de um lugar diferente. Aplicar a equidade significa ajustar as oportunidades e recursos de forma justa, garantindo que quem precisa de mais apoio receba o proporcional para alcançar os mesmos resultados.</p>
+        </section>
+
+        <h2 style="color: var(--verde-escuro); text-align: center; margin-top: 40px;">Como Podemos Aplicar no Nosso Dia a Dia?</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>1. Escuta Ativa</h3>
+                <p>Dê espaço e atenção genuína para pessoas cujas vozes costumam ser silenciadas ou ignoradas nos ambientes que você frequenta.</p>
+            </div>
+
+            <div class="card">
+                <h3>2. Adapte o Suporte</h3>
+                <p>Ao liderar ou ajudar alguém, entenda o contexto da pessoa. Ofereça ferramentas personalizadas em vez de uma solução única.</p>
+            </div>
+
+            <div class="card">
+                <h3>3. Combata Preconceitos</h3>
+                <p>Interrompa piadas ou comentários preconceituosos. Eduque-se constantemente sobre realidades diferentes da sua.</p>
+            </div>
+
+            <div class="card">
+                <h3>4. Divida Privilégios</h3>
+                <p>Use sua posição, conhecimento ou influência para abrir portas e indicar pessoas talentosas que enfrentam barreiras invisíveis.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Página criada por: <span class="Destaque-Dourado">[Seu Nome Aqui]</span></p>
+        <p>&copy; 2026 - Reflexões sobre a Justiça Social e Inclusão.</p>
+    </footer>
+
+</body>
+</html>

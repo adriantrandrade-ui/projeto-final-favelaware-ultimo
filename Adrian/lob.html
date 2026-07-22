@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observatório de Desigualdades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style-lob.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>Observatório <span style="opacity:.6; font-weight:300;">de Desigualdades</span></div>
+    <div class="navlinks">
+      <a href="#painel">Painel</a>
+      <a href="#grupos">Grupos</a>
+      <a href="#relatorios">Relatórios</a>
+      <a href="#fontes">Fontes</a>
+    </div>
+    <a class="btn btn-primary" href="#painel">Acessar painel</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Renda · Raça · Gênero · Região</span>
+      <h1>Medir a desigualdade é o primeiro passo para <em>reduzi-la</em>.</h1>
+      <p class="lead">Um painel comparativo que reúne dados públicos do Banco Mundial e do IBGE para mostrar, lado a lado, onde a distância entre grupos ainda é maior — e como ela vem mudando.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#painel">Explorar o painel</a>
+        <a class="btn btn-ghost" href="#fontes">Ver metodologia</a>
+      </div>
+    </div>
+
+    <div class="curve-card">
+      <div class="curve-label">
+        <span class="t1">CURVA DE LORENZ — BRASIL, RENDA</span>
+        <span class="t2 mono" id="gini-number">0.000</span>
+      </div>
+      <span class="curve-source" id="gini-source"><span class="src-dot"></span>Consultando API do Banco Mundial…</span>
+      <svg id="lorenz" viewBox="0 0 320 220">
+        <!-- Grade de fundo (25/50/75%) para dar escala de leitura ao gráfico -->
+        <g class="curve-grid">
+          <line x1="20" y1="155" x2="300" y2="155"/>
+          <line x1="20" y1="110" x2="300" y2="110"/>
+          <line x1="20" y1="65"  x2="300" y2="65"/>
+          <line x1="90" y1="20"  x2="90" y2="200"/>
+          <line x1="160" y1="20" x2="160" y2="200"/>
+          <line x1="230" y1="20" x2="230" y2="200"/>
+        </g>
+
+        <line id="line-eq" x1="20" y1="200" x2="300" y2="20"/>
+        <path id="area-fill" d="M20,200 C 90,195 170,175 220,120 C 260,75 280,45 300,20 L20,20 Z" fill="url(#grad)"/>
+        <path id="line-curve" d="M20,200 C 90,195 170,175 220,120 C 260,75 280,45 300,20"/>
+
+        <!-- Marcador no ponto médio da curva, com o valor de Gini -->
+        <circle id="curve-dot" cx="220" cy="120" r="4"/>
+
+        <!-- Eixos e legendas -->
+        <text x="20"  y="212" class="axis-label">0%</text>
+        <text x="290" y="212" class="axis-label" text-anchor="end">100%</text>
+        <text x="8" y="204" class="axis-label" text-anchor="start">0%</text>
+        <text x="8" y="24"  class="axis-label" text-anchor="start">100%</text>
+        <text x="160" y="212" class="axis-label" text-anchor="middle">população acumulada</text>
+
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B8912F" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#B8912F" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="curve-legend">
+        <span><i class="dot-legend dot-real"></i>Distribuição real de renda</span>
+        <span><i class="dot-legend dot-eq"></i>Igualdade perfeita</span>
+      </div>
+      <p class="curve-caption">Quanto mais a curva se afasta da diagonal, maior a concentração de renda. O índice de Gini acima é obtido em tempo real via API pública do Banco Mundial (indicador SI.POV.GINI); o formato da curva é ilustrativo.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal">
+        <div class="num"><span class="counter" data-target="53" data-decimals="0">0</span><span class="unit">%</span></div>
+        <div class="lbl">Gini de renda, Brasil</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num"><span class="counter" data-target="1.7" data-decimals="1">0</span><span class="unit">×</span></div>
+        <div class="lbl">Renda média — brancos vs. pretos/pardos</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num"><span class="counter" data-target="20" data-decimals="0">0</span><span class="unit">%</span></div>
+        <div class="lbl">Diferença salarial de gênero</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num"><span class="counter" data-target="26" data-decimals="0">0</span><span class="unit">un.</span></div>
+        <div class="lbl">Unidades federativas comparadas</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="painel">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Painel comparativo</span>
+      <h2>Compare grupos, não apenas médias</h2>
+      <p>Alterne entre recorte de renda, raça, gênero e região para ver como a desigualdade se distribui. O índice de Gini nacional é atualizado ao vivo via API do Banco Mundial; os recortes por raça, gênero e região usam a estatística mais recente publicada pela PNAD/IBGE, compilada manualmente nesta versão do painel.</p>
+    </div>
+
+    <div class="painel-box reveal">
+      <div class="tabs">
+        <div class="tab active" data-tab="renda">Renda</div>
+        <div class="tab" data-tab="raca">Raça</div>
+        <div class="tab" data-tab="genero">Gênero</div>
+        <div class="tab" data-tab="regiao">Região</div>
+      </div>
+      <div class="tab-body" id="tabBody"></div>
+    </div>
+  </div>
+</section>
+
+<section id="grupos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Grupos de interesse</span>
+      <h2>Salve recortes e acompanhe mudanças</h2>
+      <p>Combine dimensões, salve como um grupo de interesse e receba um aviso sempre que os dados forem atualizados pelas fontes originais.</p>
+    </div>
+    <div class="grupos-grid">
+      <div class="grupo-card reveal">
+        <div class="tagrow"><span class="tag">Renda</span><span class="tag alt">Nordeste</span></div>
+        <h3>Renda × Região Nordeste</h3>
+        <p>Evolução da renda domiciliar per capita nos estados do Nordeste frente à média nacional.</p>
+        <div class="foot"><span class="pulse"></span>Atualizado a cada nova PNAD</div>
+      </div>
+      <div class="grupo-card reveal">
+        <div class="tagrow"><span class="tag">Gênero</span><span class="tag alt">Trabalho</span></div>
+        <h3>Gênero × Mercado de trabalho</h3>
+        <p>Diferença salarial e taxa de ocupação entre homens e mulheres, por setor da economia.</p>
+        <div class="foot"><span class="pulse"></span>Atualizado a cada nova PNAD</div>
+      </div>
+      <div class="grupo-card reveal">
+        <div class="tagrow"><span class="tag">Raça</span><span class="tag alt">Educação</span></div>
+        <h3>Raça × Educação</h3>
+        <p>Anos médios de estudo e acesso ao ensino superior por raça/cor autodeclarada.</p>
+        <div class="foot"><span class="pulse"></span>Atualizado a cada nova PNAD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="relatorios">
+  <div class="wrap">
+    <div class="relatorios reveal">
+      <div class="rel-grid">
+        <div>
+          <span class="kicker">Relatórios em PDF</span>
+          <h2>Leve os dados para fora do painel</h2>
+          <p style="margin-top:14px; color:rgba(246,242,231,0.68); font-size:15.5px;">Gere relatórios prontos para apresentação, com gráficos, contexto metodológico e as fontes citadas — para reuniões, projetos e pesquisa.</p>
+          <ul class="rel-list">
+            <li>Gráficos comparativos exportados em alta resolução</li>
+            <li>Notas metodológicas e definição de cada indicador</li>
+            <li>Referência direta às APIs de origem (World Bank, IBGE)</li>
+          </ul>
+          <a class="btn btn-gold" style="margin-top:28px;" href="#">Gerar relatório em PDF</a>
+        </div>
+        <div class="doc-stack">
+          <div class="doc d1"></div>
+          <div class="doc d2"></div>
+          <div class="doc d3">
+            <div class="bar" style="width:70%;"></div>
+            <div class="bar short"></div>
+            <div class="barchart">
+              <div style="height:35%;"></div>
+              <div style="height:60%;"></div>
+              <div style="height:45%;"></div>
+              <div style="height:80%;"></div>
+              <div style="height:55%;"></div>
+            </div>
+            <div class="bar" style="width:85%;"></div>
+            <div class="bar short"></div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fontes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Fontes de dados</span>
+      <h2>Dados abertos, sempre citados</h2>
+      <p>O observatório não coleta dados próprios: ele organiza e cruza estatísticas oficiais já publicadas.</p>
+    </div>
+    <div class="fontes-grid">
+      <div class="fonte-card reveal">
+        <div class="fonte-top">
+          <h3>World Bank Inequality</h3>
+          <span class="status"><span class="dotpulse"></span>Conectado via API</span>
+        </div>
+        <p>Séries internacionais de Gini, renda e distribuição por decil, permitindo comparação do Brasil com outros países. O índice de Gini exibido no painel é consultado ao vivo nesta API.</p>
+      </div>
+      <div class="fonte-card reveal">
+        <div class="fonte-top">
+          <h3>IBGE · PNAD Contínua</h3>
+          <span class="status static"><span class="dotpulse"></span>Fonte citada</span>
+        </div>
+        <p>Microdados domiciliares brasileiros, com recortes por raça, gênero, região e faixa de renda. Nesta versão do painel, os valores são compilados manualmente a partir dos relatórios públicos da PNAD.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="font-size:15px;"><span class="dot"></span>Observatório de Desigualdades</div>
+    <span class="fnote">Dados abertos. Método transparente.</span>
+    <div class="flinks">
+      <a href="#painel">Painel</a>
+      <a href="#grupos">Grupos</a>
+      <a href="#relatorios">Relatórios</a>
+      <a href="#fontes">Fontes</a>
+    </div>
+  </div>
+</footer>
+
+<script src="moviment-lob.js">
+</script>
+
+</body>
+</html>
